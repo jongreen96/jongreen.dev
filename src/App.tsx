@@ -1,5 +1,4 @@
 import { MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
-import eventcapturepreview from './assets/event-capture.png';
 import githubicon from './assets/github.png';
 import greenvinylgraphicspreview from './assets/greenvinylgraphics.png';
 import mygptpreview from './assets/my-gpt.png';
@@ -78,7 +77,7 @@ function App() {
           I build full-stack web applications, from the interface and data model to
           authentication, file storage and deployment. My recent work combines React
           and TypeScript with Cloudflare Workers, D1 and R2 across finance tools, AI
-          chat and event-media sharing. I focus on clear interfaces and the details
+          chat and e-commerce. I focus on clear interfaces and the details
           that make a product dependable: access control, consistent data and useful
           recovery when something goes wrong.
         </p>
@@ -319,161 +318,6 @@ function App() {
                 </div>
               </div>
             </div>
-          </div>
-
-          <div className='space-y-2'>
-            <div className='flex gap-4'>
-              <a href='https://ec.jongreen.dev/' target='_blank' className='shrink-0'>
-                <img
-                  src={eventcapturepreview}
-                  alt='Event Capture website preview'
-                  width={1000}
-                  height={1000}
-                  loading='lazy'
-                  className='rounded border w-40 aspect-square object-cover'
-                />
-              </a>
-              <div className='ml-5 -mt-1 flex flex-col justify-between'>
-                <div>
-                  <div className='flex items-center gap-2'>
-                    <div className='flex items-center'>
-                      <a
-                        href='https://ec.jongreen.dev/'
-                        target='_blank'
-                        className='underline underline-offset-2 decoration-1 hover:text-blue-300'
-                      >
-                        <h3 className='text-xl tracking-tight'>Event Capture</h3>
-                      </a>
-                      <span className='text-amber-500 text-xl ml-2 select-none'>
-                        •
-                      </span>
-                    </div>
-                    <a href='https://github.com/jongreen96/EventCapture' target='_blank'>
-                      <img
-                        src={githubicon}
-                        alt='Event Capture source on GitHub'
-                        className='size-4'
-                      />
-                    </a>
-                  </div>
-                  <ul className='list-disc text-muted-foreground text-sm text-pretty'>
-                  <li>
-                    Built an event-media app where guests share original-quality
-                    photos and videos through a link or QR code without signing up.
-                  </li>
-                  <li>
-                    Implemented direct-to-R2 uploads with retries, access controls
-                    and storage-quota tracking.
-                  </li>
-                  <li>
-                    Created organiser tools for media management, downloadable
-                    archives and scheduled file cleanup.
-                  </li>
-                  </ul>
-                </div>
-                <div className='flex flex-wrap gap-1'>
-                  <Badge variant='secondary'>React</Badge>
-                  <Badge variant='secondary'>TypeScript</Badge>
-                  <Badge variant='secondary'>TanStack Start</Badge>
-                  <Badge variant='secondary'>Tailwind CSS</Badge>
-                  <Badge variant='outline'>Cloudflare Workers</Badge>
-                  <Badge variant='outline'>D1</Badge>
-                  <Badge variant='outline'>R2</Badge>
-                  <Badge variant='outline'>Queues</Badge>
-                  <Badge variant='outline'>Drizzle</Badge>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <h2 className='text-2xl font-semibold tracking-tight pb-4'>
-          Education
-        </h2>
-
-        <div className='space-y-6'>
-          <div>
-            <span className='flex gap-4 items-baseline'>
-              <a
-                href='https://pll.harvard.edu/course/cs50-introduction-computer-science'
-                target='_blank'
-                className='underline underline-offset-2 decoration-1 hover:text-blue-300'
-              >
-                <h3 className='text-xl tracking-tight'>Harvard&apos;s CS50x</h3>
-              </a>
-              <p className='text-muted-foreground text-sm text-pretty'>2024</p>
-            </span>
-
-            <p className='text-muted-foreground text-sm text-pretty'>
-              Completed CS50x, covering computer science fundamentals, algorithms
-              and programming. Applied that foundation to problem-solving across my
-              own web projects.
-            </p>
-          </div>
-
-          <div>
-            <span className='flex gap-4 items-baseline'>
-              <a
-                href='https://www.codecademy.com/learn/paths/full-stack-engineer-career-path'
-                target='_blank'
-                className='underline underline-offset-2 decoration-1 hover:text-blue-300'
-              >
-                <h3 className='text-xl tracking-tight'>Codecademy</h3>
-              </a>
-              <p className='text-muted-foreground text-sm text-pretty'>
-                2023 - 2024
-              </p>
-            </span>
-
-            <p className='text-muted-foreground text-sm text-pretty'>
-              Completed the Full-Stack Engineer path, building practical experience
-              with React, Node.js, SQL and the connections between browser, server
-              and database.
-            </p>
-          </div>
-
-          <div>
-            <span className='flex gap-4 items-baseline'>
-              <a
-                href='https://www.dearne-coll.ac.uk/'
-                target='_blank'
-                className='underline underline-offset-2 decoration-1 hover:text-blue-300'
-              >
-                <h3 className='text-xl tracking-tight'>
-                  Dearne Valley College
-                </h3>
-              </a>
-              <p className='text-muted-foreground text-sm text-pretty'>
-                2012 - 2013
-              </p>
-            </span>
-
-            <p className='text-muted-foreground text-sm text-pretty'>
-              Earned a Level 3 Diploma in IT, with a focus on web development and
-              database design.
-            </p>
-          </div>
-
-          <div>
-            <span className='flex gap-4 items-baseline'>
-              <a
-                href='https://www.wingfieldacademy.org/'
-                target='_blank'
-                className='underline underline-offset-2 decoration-1 hover:text-blue-300'
-              >
-                <h3 className='text-xl tracking-tight'>Wingfield Academy</h3>
-              </a>
-              <p className='text-muted-foreground text-sm text-pretty'>
-                2007 - 2012
-              </p>
-            </span>
-
-            <p className='text-muted-foreground text-sm text-pretty'>
-              Achieved more than five A*–C Level 2 certificates, including a
-              distinction in webpage creation and computer graphics.
-            </p>
           </div>
         </div>
       </section>

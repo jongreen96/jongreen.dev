@@ -10,7 +10,7 @@
 
 ## Profile
 
-I build full-stack web applications, from the interface and data model to authentication, file storage and deployment. My recent work combines React and TypeScript with Cloudflare Workers, D1 and R2 across finance tools, AI chat and event-media sharing. I focus on clear interfaces and the details that make a product dependable: access control, consistent data and useful recovery when something goes wrong.
+I build full-stack web applications, from the interface and data model to authentication, file storage and deployment. My recent work combines React and TypeScript with Cloudflare Workers, D1 and R2 across finance tools, AI chat and e-commerce. I focus on clear interfaces and the details that make a product dependable: access control, consistent data and useful recovery when something goes wrong.
 
 ---
 
@@ -53,36 +53,6 @@ I build full-stack web applications, from the interface and data model to authen
 - Added guest access with usage limits and account linking that preserves conversation history.
 
 **Tech stack:** React, TypeScript, Hono, Tailwind CSS, Workers AI, Durable Objects, D1, R2, Better Auth, Drizzle
-
----
-
-### [Event Capture](https://ec.jongreen.dev/) · [GitHub](https://github.com/jongreen96/EventCapture)
-
-- Built an event-media app where guests share original-quality photos and videos through a link or QR code without signing up.
-- Implemented direct-to-R2 uploads with retries, access controls and storage-quota tracking.
-- Created organiser tools for media management, downloadable archives and scheduled file cleanup.
-
-**Tech stack:** React, TypeScript, TanStack Start, Tailwind CSS, Cloudflare Workers, D1, R2, Queues, Drizzle
-
----
-
-## Education
-
-### [Harvard CS50x](https://pll.harvard.edu/course/cs50-introduction-computer-science) — 2024
-
-Completed CS50x, covering computer science fundamentals, algorithms and programming. Applied that foundation to problem-solving across my own web projects.
-
-### [Codecademy: Full-Stack Engineer](https://www.codecademy.com/learn/paths/full-stack-engineer-career-path) — 2023–2024
-
-Completed the Full-Stack Engineer path, building practical experience with React, Node.js, SQL and the connections between browser, server and database.
-
-### [Dearne Valley College](https://www.dearne-coll.ac.uk/) — 2012–2013
-
-Earned a Level 3 Diploma in IT, with a focus on web development and database design.
-
-### [Wingfield Academy](https://www.wingfieldacademy.org/) — 2007–2012
-
-Achieved more than five A*–C Level 2 certificates, including a distinction in webpage creation and computer graphics.
 
 ---
 
