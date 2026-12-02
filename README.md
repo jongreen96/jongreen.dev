@@ -17,4 +17,4 @@ Apply the admin D1 enquiry migration and deploy the admin Worker with its `Enqui
 
 Create a Cloudflare Turnstile widget for the site’s hostname. Set `TURNSTILE_SITE_KEY` to the widget’s site key and `TURNSTILE_SECRET_KEY` to its secret in the public Worker’s environment. For local form development, use the corresponding keys for the local hostname in an ignored `.dev.vars` and run the admin Worker against local D1.
 
-Run `bun run deploy` to build and deploy the public Worker once the admin intake and Turnstile are ready.
+Run `bun run deploy` to build and deploy the `jongreen` Worker on `jongreen.dev` once the admin intake and Turnstile are ready.

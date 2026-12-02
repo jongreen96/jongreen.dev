@@ -1,7 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "portfolio",
-  "workers_dev": false,
+  "name": "jongreen",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{ "pattern": "jongreen.dev", "custom_domain": true }],
   "main": "worker/index.ts",
   "compatibility_date": "2025-09-13",
   "assets": {
