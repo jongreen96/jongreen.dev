@@ -6,21 +6,27 @@ import { Button } from "@/components/ui/button";
 
 const services = [
   {
-    title: "One-page websites",
-    price: "£",
-    description: "A tidy home for what you do, where you work, and how people can get in touch.",
-    includes: "One mobile-friendly page, one round of revisions, and launch. You supply the text and photos.",
+    title: "A site to get you started",
+    price: "From £250",
+    description: "A good fit if you need somewhere to send customers so they can see what you do and get in touch.",
+    includes: "You supply the text and photos. I’ll build the site, make one round of revisions, and launch it.",
   },
   {
-    title: "Multi-page websites",
-    price: "£",
-    description: "More room to explain your services, show your work, and answer common questions.",
+    title: "A site with room to grow",
+    price: "From £450",
+    description: "For when you have more to show, like a range of services, a portfolio, or useful information for customers.",
     includes: "We’ll agree the pages, features, and content you need before I start.",
   },
   {
-    title: "Website redesigns",
-    price: "£",
-    description: "A fresh look and clearer layout for a website you’ve outgrown.",
+    title: "Something that does the heavy lifting",
+    price: "Let’s talk",
+    description: "A custom web app for the way you work, or for an idea you want to build from scratch.",
+    includes: "Think an admin dashboard for your team, a system that keeps track of stock, or a platform where people can sign up and connect.",
+  },
+  {
+    title: "A fresh look for your site",
+    price: "From £350",
+    description: "For when your website feels dated or customers have trouble finding what they need.",
     includes: "We’ll go through what’s working, what needs changing, and what will make the site easier to use.",
   },
 ];
@@ -112,6 +118,7 @@ export default function App() {
                 </article>
               ))}
             </div>
+            <p className="service-hosting"><strong>Hosting from £10/month.</strong> I can include hosting in your quote if you need it.</p>
           </div>
         </section>
 

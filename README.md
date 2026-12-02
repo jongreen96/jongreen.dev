@@ -9,7 +9,7 @@ bun install --frozen-lockfile
 bun run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-The homepage links to four interactive design samples under `/samples/`: `gate-end`, `half-eight`, `fallow-form` and `folio-supply`. Gallery cards use WebP snapshots in `public/images/sample-previews`. Opening a card loads the interactive page in the device preview. Sample source and descriptions live in `src/samples`. Demo interactions use browser memory and reset on refresh. Services and prices live in `src/App.tsx`.
+The homepage links to four interactive design samples under `/samples/`: `gate-end`, `half-eight`, `fallow-form` and `folio-supply`. Gallery cards use WebP snapshots in `public/images/sample-previews`. After the homepage loads, approaching a card prepares its interactive page in the background. Opening the card reveals the same iframe. Sample source and descriptions live in `src/samples`. Demo interactions use browser memory and reset on refresh. Services and prices live in `src/App.tsx`.
 
 ## Deploy
 

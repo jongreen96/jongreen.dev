@@ -1,14 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Monitor, Smartphone } from "lucide-react";
+import { Monitor, Smartphone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-
 import { previewImage, samples, type Sample } from "@/samples/catalogue";
 
 type Device = "desktop" | "phone";
@@ -52,7 +44,7 @@ function DemoFrame({ title, url, device }: { title: string; url: string; device:
   const container = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const viewportWidth = device === "phone" ? 390 : 1200;
-  const scale = size.width / viewportWidth;
+  const scale = size.width / viewportWidth || 1;
 
   useEffect(() => {
     const element = container.current;
@@ -67,15 +59,16 @@ function DemoFrame({ title, url, device }: { title: string; url: string; device:
 
   return (
     <div ref={container} className="demo-viewport">
-      {scale > 0 && (
-        <iframe
-          title={`${title} website preview`}
-          src={url}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          style={{ width: viewportWidth, height: size.height / scale, transform: `scale(${scale})` }}
-        />
-      )}
+      <iframe
+        title={`${title} website preview`}
+        src={url}
+        referrerPolicy="no-referrer"
+        style={{
+          width: viewportWidth,
+          height: size.height ? size.height / scale : device === "phone" ? 640 : 775,
+          transform: `scale(${scale})`,
+        }}
+      />
     </div>
   );
 }
@@ -118,8 +111,8 @@ function SampleDialog({ sample }: { sample: Sample }) {
   return (
     <>
       <header className="dialog-heading">
-        <DialogTitle>{sample.title}</DialogTitle>
-        <DialogDescription>{sample.name} · Interactive design sample</DialogDescription>
+        <h2 id={`${sample.id}-preview-title`}>{sample.title}</h2>
+        <p>{sample.name} · Interactive design sample</p>
       </header>
       <div className="sample-dialog-grid">
         <div className="device-area">
@@ -179,7 +172,9 @@ function SampleCard({ sample, leftColumn, galleryBusy, setGalleryBusy }: {
   setGalleryBusy: (busy: boolean) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [prepared, setPrepared] = useState(false);
   const trigger = useRef<HTMLDivElement>(null);
+  const modal = useRef<HTMLDialogElement>(null);
   const dialog = useRef<HTMLDivElement | null>(null);
   const backdrop = useRef<HTMLDivElement | null>(null);
   const frontTurn = useRef<Animation | null>(null);
@@ -194,6 +189,40 @@ function SampleCard({ sample, leftColumn, galleryBusy, setGalleryBusy }: {
     dialogTurn.current?.cancel();
     backdropFade.current?.cancel();
   }, []);
+
+  useEffect(() => {
+    if (prepared) return;
+    const card = trigger.current;
+    if (!card) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setPrepared(true);
+    }, { rootMargin: "350px" });
+
+    const watchCard = () => observer.observe(card);
+    if (document.readyState === "complete") watchCard();
+    else window.addEventListener("load", watchCard, { once: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("load", watchCard);
+    };
+  }, [prepared]);
+
+  useLayoutEffect(() => {
+    const host = modal.current;
+    if (!host) return;
+    if (!open) {
+      if (host.open) host.close();
+      return;
+    }
+
+    host.showModal();
+    const origin = flipOrigin.current;
+    flipOrigin.current = null;
+    if (origin && dialog.current) {
+      dialogTurn.current = dialog.current.animate(dialogFrames(origin, dialog.current, cardAngle.current), turnIntoView);
+      if (backdrop.current) backdropFade.current = backdrop.current.animate(backdropFrames, turnIntoView);
+    }
+  }, [open]);
 
   function resetCard() {
     frontTurn.current?.cancel();
@@ -259,6 +288,7 @@ function SampleCard({ sample, leftColumn, galleryBusy, setGalleryBusy }: {
     }
 
     if (galleryBusy) return;
+    setPrepared(true);
     setGalleryBusy(true);
 
     const card = trigger.current;
@@ -276,25 +306,9 @@ function SampleCard({ sample, leftColumn, galleryBusy, setGalleryBusy }: {
     }, () => undefined);
   }
 
-  function revealDialog(panel: HTMLDivElement | null) {
-    dialog.current = panel;
-    const origin = flipOrigin.current;
-    if (!panel || !origin) return;
-    flipOrigin.current = null;
-
-    dialogTurn.current = panel.animate(dialogFrames(origin, panel, cardAngle.current), turnIntoView);
-  }
-
-  function revealBackdrop(overlay: HTMLDivElement | null) {
-    backdrop.current = overlay;
-    if (overlay && frontTurn.current && !backdropFade.current) {
-      backdropFade.current = overlay.animate(backdropFrames, turnIntoView);
-    }
-  }
-
   return (
-    <Dialog open={open} onOpenChange={changeOpen}>
-      <div className="sample-card" ref={trigger}>
+    <>
+      <div className="sample-card" ref={trigger} onPointerEnter={() => setPrepared(true)} onFocus={() => setPrepared(true)}>
         <img className="sample-thumbnail" src={previewImage(sample)} alt="" width={1200} height={615} />
         <div className="sample-card-copy">
           <div>
@@ -303,21 +317,32 @@ function SampleCard({ sample, leftColumn, galleryBusy, setGalleryBusy }: {
           </div>
           <span className="sample-card-icon"><Monitor size={20} aria-hidden="true" /></span>
         </div>
-        <DialogTrigger asChild>
-          <button
+        <button
             className="sample-card-trigger"
             type="button"
             aria-label={`Preview ${sample.name}, ${sample.title}`}
+            aria-haspopup="dialog"
+            onClick={() => changeOpen(true)}
             onKeyDown={(event) => {
               if (event.key === "Escape" && frontTurn.current && !open) changeOpen(false);
             }}
           />
-        </DialogTrigger>
       </div>
-      <DialogContent ref={revealDialog} overlayRef={revealBackdrop} className="site-dialog sample-dialog">
-        <SampleDialog sample={sample} />
-      </DialogContent>
-    </Dialog>
+      {prepared && (
+        <dialog
+          ref={modal}
+          className="sample-preview-host"
+          aria-labelledby={`${sample.id}-preview-title`}
+          onCancel={(event) => { event.preventDefault(); closeDialog(); }}
+        >
+          <div className="sample-preview-backdrop" ref={backdrop} onClick={closeDialog} />
+          <div className="site-dialog sample-dialog" ref={dialog}>
+            <SampleDialog sample={sample} />
+            <Button className="sample-preview-close" variant="ghost" size="icon" aria-label="Close preview" onClick={closeDialog}><X /></Button>
+          </div>
+        </dialog>
+      )}
+    </>
   );
 }
 
