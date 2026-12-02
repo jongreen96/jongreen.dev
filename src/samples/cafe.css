@@ -1,0 +1,55 @@
+.half-eight { --paper: #fbf4db; --ink: #542424; --line: #bda78b; --heading: var(--serif); }
+.cafe-header { border-bottom: 1px solid var(--ink); }
+.cafe-header .demo-nav { min-height: 3.8rem; padding-block: .55rem; }
+.cafe-wordmark { font: italic 2rem/1 var(--serif); display: flex; align-items: center; gap: .62rem; }
+.cafe-wordmark svg { width: 1.4rem; }
+.cafe-cover { display: grid; grid-template-columns: 48% 52%; background: #f4e5af; border-bottom: 1px solid var(--ink); }
+.cafe-intro { align-self: center; padding: clamp(2.5rem,4vw,5rem) 10.4%; }
+.cafe-intro h1 { font: 400 clamp(7rem,12.6vw,13.5rem)/.87 var(--serif); letter-spacing: -.035em; margin: .22em 0 .24em; }
+.cafe-intro h1 em { margin-left: .32em; font-weight: 400; }
+.cafe-intro p:not(.demo-meta) { max-width: 29ch; font-size: clamp(1.05rem,1.7vw,1.3rem); line-height: 1.38; }
+.cafe-menu-link { display: inline-flex; align-items: center; gap: 1.5rem; margin-top: 1.4rem; padding: .48rem 1.05rem; border: 1px solid; border-radius: 2rem; }
+.cafe-menu-link:hover { background: var(--ink); color: var(--paper); }
+.cafe-menu-link svg { width: 1rem; }
+.cafe-postcard { position: relative; min-height: 100%; border-left: 1px solid var(--ink); }
+.cafe-postcard img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.cafe-postcard figcaption { position: absolute; bottom: 0; left: 0; right: 0; display: flex; align-items: end; justify-content: space-between; gap: .5rem; padding: 2.5rem 1.25rem 1rem; background: linear-gradient(transparent,#27150fb8); color: white; font-size: .85rem; }
+.cafe-postcard figcaption div { display: flex; gap: .35rem; }
+.cafe-postcard button { border: 1px solid #ffffff9e; border-radius: 50%; }
+.cafe-hours { background: var(--ink); color: var(--paper); }
+.cafe-hours .demo-wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; padding-block: .65rem; font-size: .9rem; }
+.cafe-menu { display: grid; grid-template-columns: .85fr 1.35fr; gap: clamp(2rem,7vw,8rem); padding-block: clamp(3.5rem,7vw,7.5rem); }
+.cafe-menu h2, .cafe-visit h2, .cafe-story h2 { font: 400 clamp(3.5rem,7vw,7rem)/1.03 var(--serif); letter-spacing: -.035em; margin: .08em 0 .17em; }
+.cafe-menu > div:first-child p:last-child { max-width: 28ch; }
+.cafe-categories { display: flex; gap: .4rem; border-bottom: 1px solid var(--ink); padding-bottom: .8rem; }
+.cafe-categories button { border: 1px solid var(--line); border-radius: 2rem; }
+.cafe-categories button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.cafe-menu li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--line); }
+.cafe-menu h3, .cafe-visit h3 { font: 400 1.8rem/1.1 var(--serif); margin-bottom: .25rem; }
+.cafe-menu li p, .cafe-menu-note { font-size: .9rem; }
+.cafe-menu-note { margin-top: 1rem; }
+.cafe-story { padding-block: 3.75rem; background: #e9c6ae; }
+.cafe-story h2 { font-style: italic; }
+.cafe-story p:last-child { max-width: 58ch; font-size: 1.16rem; }
+.cafe-visit { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding-block: 3rem; }
+@media (max-width: 640px) {
+  .cafe-cover { grid-template-columns: 1fr; }
+  .cafe-intro { padding: 2.3rem 1.4rem 2rem; }
+  .cafe-intro h1 { font-size: clamp(6rem,25vw,9rem); }
+  .cafe-postcard { height: 17rem; border-left: 0; border-top: 1px solid; }
+  .cafe-menu { grid-template-columns: 1fr; gap: 1.6rem; }
+  .cafe-intro { padding-inline: 1rem; }
+  .cafe-visit { display: grid; }
+}
+
+.cafe-categories { flex-wrap: wrap; }
+.cafe-inside h1 { font-size: clamp(4.5rem,9vw,9rem); line-height: .99; letter-spacing: -.025em; }
+.cafe-inside h1 em { margin-left: 0; }
+.cafe-menu li > span { flex: none; font-variant-numeric: tabular-nums; }
+.cafe-reading { max-width: 55ch; font-size: 1.13rem; }
+.cafe-reading > * + *, .cafe-story .demo-text-link, .cafe-visit .demo-text-link { margin-top: 1rem; }
+.cafe-story p:not(.demo-meta) { max-width: 58ch; font-size: 1.16rem; }
+.cafe-counter { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 2rem; border-top: 1px solid var(--line); padding-block: 3rem; }
+.cafe-counter h2 { margin-top: .45rem; font: 400 clamp(2.5rem,4vw,4rem)/1.05 var(--serif); }
+.cafe-counter h3 { font: 400 1.85rem/1.2 var(--serif); margin-bottom: .35rem; }
+@media (max-width: 640px) { .cafe-counter { grid-template-columns: 1fr; gap: 1.25rem; } }

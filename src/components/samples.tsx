@@ -9,17 +9,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 
-type Device = "desktop" | "phone";
+import { previewImage, samples, type Sample } from "@/samples/catalogue";
 
-type Sample = {
-  id: "home" | "studio" | "cafe" | "professional";
-  title: string;
-  description: string;
-  visitorGoal: string;
-  features: string;
-  demoUrl?: string;
-  technical?: { stack: string; hosting: string; build: string };
-};
+type Device = "desktop" | "phone";
 
 const turnAway = { duration: 130, easing: "ease-in", fill: "forwards" } as const;
 const turnIntoView = { duration: 190, easing: "ease-out" } as const;
@@ -56,55 +48,6 @@ function dialogFrames(origin: DOMRect, panel: HTMLElement, cardAngle: number) {
   ];
 }
 
-const samples: Sample[] = [
-  {
-    id: "home",
-    title: "Home improvement",
-    description: "A website for a local team doing good work in people’s homes.",
-    visitorGoal: "See work like theirs, check whether the team covers their area, and ask for a quote.",
-    features: "Service pages, a project gallery, and a clear route to a quote.",
-  },
-  {
-    id: "studio",
-    title: "Independent studio",
-    description: "A place for a small creative studio to show what it makes.",
-    visitorGoal: "Get a feel for the studio’s style and find out how to work with them.",
-    features: "A visual portfolio, an introduction to the studio, and a project enquiry.",
-  },
-  {
-    id: "cafe",
-    title: "Café or restaurant",
-    description: "A friendly, practical site for somewhere worth stopping by.",
-    visitorGoal: "Find the menu, opening hours, and directions without having to dig.",
-    features: "An easy-to-read menu, opening hours, and information for visiting or booking.",
-  },
-  {
-    id: "professional",
-    title: "Local professional service",
-    description: "A clear introduction to a local business built around trust.",
-    visitorGoal: "Understand what help is available and feel comfortable making a first enquiry.",
-    features: "Service explanations, a team introduction, and a simple contact path.",
-  },
-];
-
-function SampleArtwork({ sample }: { sample: Sample }) {
-  return (
-    <div className={`sample-art sample-art--${sample.id}`} aria-hidden="true">
-      <div className="art-window">
-        <div className="art-toolbar"><i /><i /><i /></div>
-        <div className="art-page">
-          <div className="art-nav"><i /><span /><span /></div>
-          <div className="art-layout">
-            <div className="art-text"><i /><i /><span /></div>
-            <div className="art-image"><i /><i /></div>
-          </div>
-          <div className="art-footer"><i /><i /><i /></div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function DemoFrame({ title, url, device }: { title: string; url: string; device: Device }) {
   const container = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
@@ -128,6 +71,7 @@ function DemoFrame({ title, url, device }: { title: string; url: string; device:
         <iframe
           title={`${title} website preview`}
           src={url}
+          loading="lazy"
           referrerPolicy="no-referrer"
           style={{ width: viewportWidth, height: size.height / scale, transform: `scale(${scale})` }}
         />
@@ -175,7 +119,7 @@ function SampleDialog({ sample }: { sample: Sample }) {
     <>
       <header className="dialog-heading">
         <DialogTitle>{sample.title}</DialogTitle>
-        <DialogDescription>Design sample</DialogDescription>
+        <DialogDescription>{sample.name} · Interactive design sample</DialogDescription>
       </header>
       <div className="sample-dialog-grid">
         <div className="device-area">
@@ -189,20 +133,11 @@ function SampleDialog({ sample }: { sample: Sample }) {
           </div>
           <div className={`device-frame device-frame--${device}`}>
             <div className="device-toolbar" aria-hidden="true"><i /><i /><i /></div>
-            {sample.demoUrl ? (
-              <DemoFrame title={sample.title} url={sample.demoUrl} device={device} />
-            ) : (
-              <div className="device-placeholder">
-                <SampleArtwork sample={sample} />
-                <p>Preview coming soon</p>
-              </div>
-            )}
+            <DemoFrame title={sample.name} url={`/samples/${sample.id}`} device={device} />
           </div>
-          {sample.demoUrl && (
-            <a className="inline-link" href={sample.demoUrl} target="_blank" rel="noopener noreferrer">
-              Open full demo
-            </a>
-          )}
+          <a className="inline-link" href={`/samples/${sample.id}`} target="_blank" rel="noopener noreferrer">
+            Open full demo
+          </a>
         </div>
         <div className="sample-info-area">
           <div className="sample-toggle" role="group" aria-label="Sample information">
@@ -219,20 +154,16 @@ function SampleDialog({ sample }: { sample: Sample }) {
               <dl>
                 <dt>The business</dt><dd>{sample.description}</dd>
                 <dt>What visitors need</dt><dd>{sample.visitorGoal}</dd>
-                <dt>What the site will show</dt><dd>{sample.features}</dd>
+                <dt>What you can try</dt><dd>{sample.features}</dd>
               </dl>
             </div>
             <div className="sample-info-face" aria-hidden={!technical}>
               <h3>Technical details</h3>
-              {sample.technical ? (
-                <dl>
-                  <dt>Stack</dt><dd>{sample.technical.stack}</dd>
-                  <dt>Hosting</dt><dd>{sample.technical.hosting}</dd>
-                  <dt>Build decisions</dt><dd>{sample.technical.build}</dd>
-                </dl>
-              ) : (
-                <p>I’ll add the stack, hosting, and build notes when this sample is ready.</p>
-              )}
+              <dl>
+                <dt>Stack</dt><dd>React and TypeScript, built with Vite.</dd>
+                <dt>Hosting</dt><dd>Part of the Cloudflare Workers portfolio site.</dd>
+                <dt>Build decisions</dt><dd>{sample.build}</dd>
+              </dl>
             </div>
           </div>
         </div>
@@ -248,7 +179,7 @@ function SampleCard({ sample, leftColumn, galleryBusy, setGalleryBusy }: {
   setGalleryBusy: (busy: boolean) => void;
 }) {
   const [open, setOpen] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
+  const trigger = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDivElement | null>(null);
   const backdrop = useRef<HTMLDivElement | null>(null);
   const frontTurn = useRef<Animation | null>(null);
@@ -363,26 +294,26 @@ function SampleCard({ sample, leftColumn, galleryBusy, setGalleryBusy }: {
 
   return (
     <Dialog open={open} onOpenChange={changeOpen}>
-      <DialogTrigger asChild>
-        <button
-          ref={trigger}
-          className="sample-card"
-          type="button"
-          aria-label={`Preview ${sample.title} design sample`}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && frontTurn.current && !open) changeOpen(false);
-          }}
-        >
-          <SampleArtwork sample={sample} />
-          <div className="sample-card-copy">
-            <div>
-              <h3>{sample.title}</h3>
-              <p>{sample.description}</p>
-            </div>
-            <span className="sample-card-icon"><Monitor size={20} aria-hidden="true" /></span>
+      <div className="sample-card" ref={trigger}>
+        <img className="sample-thumbnail" src={previewImage(sample)} alt="" width={1200} height={615} />
+        <div className="sample-card-copy">
+          <div>
+            <h3>{sample.title}</h3>
+            <p>{sample.description}</p>
           </div>
-        </button>
-      </DialogTrigger>
+          <span className="sample-card-icon"><Monitor size={20} aria-hidden="true" /></span>
+        </div>
+        <DialogTrigger asChild>
+          <button
+            className="sample-card-trigger"
+            type="button"
+            aria-label={`Preview ${sample.name}, ${sample.title}`}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && frontTurn.current && !open) changeOpen(false);
+            }}
+          />
+        </DialogTrigger>
+      </div>
       <DialogContent ref={revealDialog} overlayRef={revealBackdrop} className="site-dialog sample-dialog">
         <SampleDialog sample={sample} />
       </DialogContent>

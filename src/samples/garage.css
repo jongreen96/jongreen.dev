@@ -1,0 +1,78 @@
+.gate-end { --ink: #202626; --paper: #f3f2eb; --line: #c6c8bd; --surface: #fffefa; --action: #f9af40; --action-ink: #201d18; --button-radius: 2px; --heading: "Barlow Condensed", Impact, sans-serif; }
+.gate-end :is(h1,h2,h3) { font-family: var(--heading); font-weight: 700; text-transform: uppercase; }
+.garage-header { color: #f8f4eb; background: #202626; border-bottom: 1px solid #ffffff30; }
+.garage-header .demo-nav { min-height: 4.8rem; padding-block: .75rem; }
+.garage-header .demo-links { margin-left: auto; }
+.garage-brand { display: flex; align-items: center; gap: .55rem; font: 700 1.7rem/.86 var(--heading); letter-spacing: .01em; }
+.garage-brand svg { color: #f9af40; width: 2.45rem; height: 2.45rem; }
+.garage-brand small { display: block; font: 650 .58rem/1.5 system-ui; letter-spacing: .2em; }
+.garage-hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(27rem,42vw,39rem); background: #171e1e; color: #faf9ef; }
+.garage-hero img { position: absolute; inset: 0 0 0 auto; width: 77%; height: 100%; object-fit: cover; object-position: center 43%; z-index: -2; filter: saturate(.7); }
+.garage-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#171e1e 23%,#171e1eeb 32%,#171e1e4a 63%,transparent); }
+.garage-hero-copy { padding-block: 3.5rem; }
+.garage-hero-copy .demo-meta { display: flex; gap: .65rem; align-items: center; }
+.garage-hero-copy i { width: 2.2rem; height: .2rem; background: #f9af40; }
+.garage-hero h1, .garage-inner h1 { font-size: clamp(4.5rem,9.3vw,9rem); line-height: .86; letter-spacing: -.029em; margin: 1rem 0; }
+.garage-hero h1 span { color: #f9af40; }
+.garage-hero p { max-width: 31ch; font-size: 1.15rem; line-height: 1.42; margin-bottom: 1.6rem; }
+.garage-strip { background: #efb75d; font-weight: 600; }
+.garage-strip .demo-wrap, .garage-visit .demo-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7rem 1.3rem; padding-block: 1rem; }
+.garage-strip span { display: flex; align-items: center; gap: .5rem; }
+.garage-strip svg { width: 1rem; }
+.garage-work, .garage-book { display: grid; grid-template-columns: 1.25fr .8fr; align-items: start; gap: clamp(2rem,7vw,8rem); }
+.garage-work, .garage-inner { padding-block: clamp(3rem,6vw,6rem); }
+.garage-work h2, .garage-visit h2 { font-size: clamp(2.7rem,5vw,4.75rem); margin: .5rem 0 1.2rem; }
+.garage-work img { width: 100%; height: 24rem; object-fit: cover; }
+.garage-service { display: flex; align-items: center; gap: .8rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+.garage-service b { flex: 1; font-size: 1.2rem; }
+.garage-service:hover b { text-decoration: underline; }
+.garage-service svg { width: 1.1rem; }
+.garage-visit { color: #f8f4eb; background: #232b2b; }
+.garage-visit .demo-wrap { align-items: center; padding-block: 2.3rem; }
+.garage-visit h2 { margin-bottom: 0; }
+.garage-price-list, .garage-book { margin-top: 2.5rem; }
+.garage-price-list article { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.garage-price-list h2, .garage-book h2 { font-size: 2.5rem; margin-block: .35rem; }
+.garage-price-list p { max-width: 65ch; }
+.garage-price-list article > div:nth-child(2) { min-width: min(10rem,100%); }
+.garage-price-list .demo-text-link { margin-top: .35rem; align-self: start; }
+.garage-inner > p { max-width: 64ch; }
+.garage-price-list strong { display: block; font-size: 1.35rem; }
+.garage-book :is(form,[role="status"],aside) { display: grid; gap: 1.2rem; align-content: start; justify-items: start; }
+.garage-book label { width: 100%; }
+.garage-book aside { background: #e6e6da; padding: 2rem; }
+.garage-book h3 { font-size: 2rem; }
+@media (width > 640px) {
+  .garage-strip .demo-wrap { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; }
+  .garage-strip span:last-child { justify-self: end; }
+  .garage-strip svg { flex: none; }
+}
+@media (max-width: 640px) {
+  .garage-header .demo-nav { display: grid; grid-template-columns: 1fr auto; row-gap: .35rem; padding-block: .65rem .25rem; }
+  .garage-header .demo-links { grid-column: 1 / -1; grid-row: 2; margin-left: 0; gap: 1.3rem; }
+  .garage-header .demo-links a { padding-block: .45rem; }
+  .garage-header .demo-action { grid-column: 2; grid-row: 1; }
+  .garage-hero h1, .garage-inner h1 { font-size: clamp(3.35rem,15vw,4.5rem); line-height: .96; }
+  .garage-service { align-items: baseline; gap: .5rem; }
+  .garage-service span { text-align: right; }
+  .garage-service svg { align-self: center; flex-shrink: 0; }
+  .garage-header .demo-action { padding: .5rem .6rem; min-height: 2.3rem; }
+  .garage-hero img { width: 100%; object-position: 62% center; }
+  .garage-hero::after { background: linear-gradient(90deg,#101717da,#10171755); }
+  .garage-strip .demo-wrap { display: grid; justify-content: stretch; gap: 0; padding-block: .25rem; }
+  .garage-strip span { padding-block: .45rem; gap: .7rem; font-size: .9rem; line-height: 1.35; }
+  .garage-strip span + span { border-top: 1px solid #20262630; }
+  .garage-strip svg { width: 1rem; height: 1rem; flex: none; }
+  .garage-work, .garage-book { grid-template-columns: 1fr; }
+  .garage-work img { height: 18rem; }
+  .garage-visit .demo-wrap { display: grid; }
+  .garage-price-list article { grid-template-columns: 1fr; gap: .5rem; }
+}
+
+.garage-work .demo-text-link, .garage-profile p + p { margin-top: 1rem; }
+.garage-work-notes { padding-block: 2.5rem; border-block: 1px solid var(--line); }
+.garage-work-notes h2 { font-size: clamp(2.7rem,5vw,4.75rem); margin-block: .5rem 1.4rem; }
+.garage-note-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; }
+.garage-note-grid h3 { font-size: 1.9rem; margin-block: .2rem .55rem; }
+.garage-profile { padding-top: 2rem; }
+@media (max-width: 640px) { .garage-note-grid { grid-template-columns: 1fr; gap: 1.3rem; } }
