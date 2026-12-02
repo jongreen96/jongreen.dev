@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portfolio",
+  "workers_dev": false,
   "main": "worker/index.ts",
   "compatibility_date": "2025-09-13",
   "assets": {
