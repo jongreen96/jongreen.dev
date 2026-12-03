@@ -1,349 +1,164 @@
-import { MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
-import githubicon from './assets/github.png';
-import greenvinylgraphicspreview from './assets/greenvinylgraphics.png';
-import mygptpreview from './assets/my-gpt.png';
-import subtrackedpreview from './assets/sub-tracked.png';
-import profilephoto from './assets/profile-photo.jpg';
-import { Badge } from './components/ui/badge';
-import { Button } from './components/ui/button';
+import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import profilePhoto from "@/assets/hero-portrait.png";
+import { ContactDialog, contactEmail } from "@/components/contact-dialog";
+import { SampleGallery } from "@/components/samples";
+import { Button } from "@/components/ui/button";
 
-function App() {
+const services = [
+  {
+    title: "A site to get you started",
+    price: "From £250",
+    description: "A good fit if you need somewhere to send customers so they can see what you do and get in touch.",
+    includes: "You supply the text and photos. I’ll build the site, make one round of revisions, and launch it.",
+  },
+  {
+    title: "A site with room to grow",
+    price: "From £450",
+    description: "For when you have more to show, like a range of services, a portfolio, or useful information for customers.",
+    includes: "We’ll agree the pages, features, and content you need before I start.",
+  },
+  {
+    title: "Something that does the heavy lifting",
+    price: "Let’s talk",
+    description: "A custom web app for the way you work, or for an idea you want to build from scratch.",
+    includes: "Think an admin dashboard for your team, a system that keeps track of stock, or a platform where people can sign up and connect.",
+  },
+  {
+    title: "A fresh look for your site",
+    price: "From £350",
+    description: "For when your website feels dated or customers have trouble finding what they need.",
+    includes: "We’ll go through what’s working, what needs changing, and what will make the site easier to use.",
+  },
+];
+
+export default function App() {
+  const [contactOpen, setContactOpen] = useState(false);
+  const contactTrigger = useRef<HTMLButtonElement>(null);
+
+  function openContact(event: MouseEvent<HTMLButtonElement>) {
+    contactTrigger.current = event.currentTarget;
+    setContactOpen(true);
+  }
+
+  function tiltPortrait(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse") return;
+
+    const portrait = event.currentTarget;
+    const { left, top, width, height } = portrait.getBoundingClientRect();
+    const x = (event.clientX - left) / width;
+    const y = (event.clientY - top) / height;
+    portrait.style.setProperty("--portrait-x", String(x));
+    portrait.style.setProperty("--portrait-y", String(y));
+    portrait.classList.add("is-tilted");
+  }
+
+  function resetPortrait(event: PointerEvent<HTMLDivElement>) {
+    event.currentTarget.classList.remove("is-tilted");
+  }
+
   return (
-    <main className='min-h-[calc(100dvh-40px)] max-w-3xl min-w-[375px] mx-auto px-2 py-20 space-y-16'>
-      <section className='flex justify-between'>
-        <div className='text-lg space-y-2'>
-          <div>
-            <h1 className='text-4xl font-bold tracking-tighter'>Jon Green</h1>
-            <p className='mt-1 text-xl tracking-tight'>Full-Stack Developer</p>
-            <a
-              href='https://www.google.com/maps/place/Sheffield'
-              target='_blank'
-              className='flex text-muted-foreground w-fit hover:underline'
-            >
-              <MapPinIcon className='size-3 my-auto mr-1' />
-              <p className='text-sm '>Sheffield, England</p>
-            </a>
-          </div>
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
 
-          <div className='pt-2 space-x-2'>
-            <Button variant='outline' size='icon' asChild>
-              <a href='tel:+44 7769674943' target='_blank'>
-                <PhoneIcon
-                  className='text-muted-foreground'
-                  size={20}
-                  aria-label='phone'
-                />
-              </a>
-            </Button>
-
-            <Button variant='outline' size='icon' asChild>
-              <a href='mailto: jongreen1996@gmail.com' target='_blank'>
-                <MailIcon
-                  className='text-muted-foreground'
-                  size={20}
-                  aria-label='email'
-                />
-              </a>
-            </Button>
-
-            <Button variant='outline' size='icon' asChild>
-              <a href='https://github.com/jongreen96' target='_blank'>
-                <img
-                  src={githubicon}
-                  className='size-4'
-                  alt='logo'
-                  aria-label='github'
-                />
-              </a>
-            </Button>
-          </div>
+      <header className="site-header">
+        <div className="shell header-inner">
+          <a className="wordmark" href="#">Jon Green</a>
+          <Button type="button" className="site-button header-contact" onClick={openContact}>
+            Get in touch
+          </Button>
         </div>
+      </header>
 
-        <div>
-          <img
-            src={profilephoto}
-            alt='Jon Green'
-            className='rounded-xl min-w-40 size-40'
-          />
-        </div>
-      </section>
-
-      <section>
-        <h2 className='text-2xl font-semibold tracking-tight pb-4'>
-          Profile
-        </h2>
-
-        <p className='text-muted-foreground text-sm text-pretty'>
-          I build full-stack web applications, from the interface and data model to
-          authentication, file storage and deployment. My recent work combines React
-          and TypeScript with Cloudflare Workers, D1 and R2 across finance tools, AI
-          chat and e-commerce. I focus on clear interfaces and the details
-          that make a product dependable: access control, consistent data and useful
-          recovery when something goes wrong.
-        </p>
-      </section>
-
-      <section>
-        <h2 className='text-2xl font-semibold tracking-tight pb-4'>
-          Technical Skills
-        </h2>
-        <div className='grid grid-cols-[65px_minmax(0,_1fr)] gap-x-4 gap-y-2 items-center'>
-          <span>DevOps:</span>
-          <div className='flex flex-wrap gap-1'>
-            <Badge variant='secondary'>Docker</Badge>
-            <Badge variant='secondary'>Linux</Badge>
-            <Badge variant='secondary'>Cloudflare</Badge>
-            <Badge variant='secondary'>Hetzner</Badge>
-            <Badge variant='secondary'>Nginx</Badge>
-            <Badge variant='secondary'>Cloudflare Workers</Badge>
-            <Badge variant='secondary'>Git</Badge>
-          </div>
-          <span>Frontend:</span>
-          <div className='flex flex-wrap gap-1'>
-            <Badge variant='secondary'>React</Badge>
-            <Badge variant='secondary'>Next.js</Badge>
-            <Badge variant='secondary'>TypeScript</Badge>
-            <Badge variant='secondary'>TanStack Router</Badge>
-            <Badge variant='secondary'>TanStack Query</Badge>
-            <Badge variant='secondary'>Tailwind</Badge>
-          </div>
-          <span>Backend:</span>
-          <div className='flex flex-wrap gap-1'>
-            <Badge variant='secondary'>Node.js</Badge>
-            <Badge variant='secondary'>Bun</Badge>
-            <Badge variant='secondary'>Hono</Badge>
-            <Badge variant='secondary'>Drizzle</Badge>
-            <Badge variant='secondary'>PostgreSQL</Badge>
-            <Badge variant='secondary'>D1 / SQLite</Badge>
-            <Badge variant='secondary'>R2</Badge>
-            <Badge variant='secondary'>Durable Objects</Badge>
-            <Badge variant='secondary'>Workers AI</Badge>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <h2 className='text-2xl font-semibold tracking-tight pb-4'>Projects</h2>
-
-        <div className='space-y-6'>
-          <div className='space-y-2'>
-            <div className='flex gap-4'>
-              <a href='https://sub-tracked.com' target='_blank' className='shrink-0'>
-                <img
-                  src={subtrackedpreview}
-                  alt='Sub-Tracked homepage preview'
-                  width={1000}
-                  height={1000}
-                  loading='lazy'
-                  className='rounded border w-40 aspect-square object-cover'
-                />
-              </a>
-              <div className='ml-5 -mt-1 flex flex-col justify-between'>
-                <div>
-                  <div className='flex items-center gap-2'>
-                    <div className='flex items-center'>
-                      <a
-                        href='https://sub-tracked.com'
-                        target='_blank'
-                        className='underline underline-offset-2 decoration-1 hover:text-blue-300'
-                      >
-                        <h3 className='text-xl tracking-tight'>Sub-Tracked</h3>
-                      </a>
-                      <span className='text-green-500 text-xl ml-2 select-none'>
-                        •
-                      </span>
-                    </div>
-                    <a href='https://github.com/jongreen96/sub-tracked' target='_blank'>
-                      <img
-                        src={githubicon}
-                        alt='Sub-Tracked source on GitHub'
-                        className='size-4'
-                      />
-                    </a>
-                  </div>
-                  <ul className='list-disc text-muted-foreground text-sm text-pretty'>
-                  <li>
-                    Built a personal finance app that brings accounts, income and
-                    recurring expenses into one place.
-                  </li>
-                  <li>
-                    Modelled payment schedules and account balances to help users
-                    plan around upcoming bills.
-                  </li>
-                  <li>
-                    Connected a React interface to authenticated server functions
-                    and a D1 database with Drizzle.
-                  </li>
-                  </ul>
-                </div>
-                <div className='flex flex-wrap gap-1'>
-                  <Badge variant='secondary'>React</Badge>
-                  <Badge variant='secondary'>TypeScript</Badge>
-                  <Badge variant='secondary'>TanStack Start</Badge>
-                  <Badge variant='secondary'>Tailwind CSS</Badge>
-                  <Badge variant='outline'>Cloudflare Workers</Badge>
-                  <Badge variant='outline'>D1</Badge>
-                  <Badge variant='outline'>Drizzle</Badge>
-                  <Badge variant='outline'>Better Auth</Badge>
-                  <Badge variant='outline'>TanStack Query</Badge>
-                </div>
-              </div>
+      <main id="main">
+        <section className="shell hero" aria-labelledby="intro-title">
+          <div className="hero-copy">
+            <h1 id="intro-title">
+              Web design
+              <span className="hero-title-second-line"><span className="hero-title-ampersand">&amp;</span> development.</span>
+            </h1>
+            <p className="hero-intro">
+              Hi, I’m Jon, a web developer based in Sheffield, South Yorkshire.
+              I build new websites and improve existing ones for businesses, organisations and individuals.
+            </p>
+            <div className="hero-actions">
+              <Button type="button" className="site-button" onClick={openContact}>Get in touch</Button>
+              <a className="inline-link" href="#samples">See samples</a>
             </div>
           </div>
-
-          <div className='space-y-2'>
-            <div className='flex gap-4'>
-              <a href='https://gvg.jongreen.dev' target='_blank' className='shrink-0'>
-                <img
-                  src={greenvinylgraphicspreview}
-                  alt='Green Vinyl Graphics website preview'
-                  width={1000}
-                  height={1000}
-                  loading='lazy'
-                  className='rounded border w-40 aspect-square object-cover'
-                />
-              </a>
-              <div className='ml-5 -mt-1 flex flex-col justify-between'>
-                <div>
-                  <div className='flex items-center gap-2'>
-                    <div className='flex items-center'>
-                      <a
-                        href='https://gvg.jongreen.dev'
-                        target='_blank'
-                        className='underline underline-offset-2 decoration-1 hover:text-blue-300'
-                      >
-                        <h3 className='text-xl tracking-tight'>Green Vinyl Graphics</h3>
-                      </a>
-                      <span className='text-green-500 text-xl ml-2 select-none'>
-                        •
-                      </span>
-                    </div>
-                    <a href='https://github.com/jongreen96/GreenVinylGraphics' target='_blank'>
-                      <img
-                        src={githubicon}
-                        alt='Green Vinyl Graphics source on GitHub'
-                        className='size-4'
-                      />
-                    </a>
-                  </div>
-                  <ul className='list-disc text-muted-foreground text-sm text-pretty'>
-                  <li>
-                    Rebuilt my former digital-template store as a portfolio demo,
-                    using its original catalogue of 52 products.
-                  </li>
-                  <li>
-                    Created searchable collections, detailed product previews and a
-                    persistent basket with a demo checkout.
-                  </li>
-                  <li>
-                    Added responsive artwork, keyboard navigation and reduced-motion
-                    support throughout the shopping experience.
-                  </li>
-                  </ul>
-                </div>
-                <div className='flex flex-wrap gap-1'>
-                  <Badge variant='secondary'>React</Badge>
-                  <Badge variant='secondary'>TypeScript</Badge>
-                  <Badge variant='secondary'>TanStack Router</Badge>
-                  <Badge variant='secondary'>Tailwind CSS</Badge>
-                  <Badge variant='outline'>Vite</Badge>
-                  <Badge variant='outline'>shadcn/ui</Badge>
-                  <Badge variant='outline'>Cloudflare Workers</Badge>
-                </div>
-              </div>
+          <div className="hero-portrait" onPointerMove={tiltPortrait} onPointerLeave={resetPortrait}>
+            <div className="hero-portrait-card">
+              <img src={profilePhoto} alt="Jon Green" width={1254} height={1254} />
             </div>
           </div>
+        </section>
 
-          <div className='space-y-2'>
-            <div className='flex gap-4'>
-              <a href='https://cf.my-gpt.app' target='_blank' className='shrink-0'>
-                <img
-                  src={mygptpreview}
-                  alt='My-GPT website preview'
-                  width={1000}
-                  height={1000}
-                  loading='lazy'
-                  className='rounded border w-40 aspect-square object-cover'
-                />
-              </a>
-              <div className='ml-5 -mt-1 flex flex-col justify-between'>
-                <div>
-                  <div className='flex items-center gap-2'>
-                    <div className='flex items-center'>
-                      <a
-                        href='https://cf.my-gpt.app'
-                        target='_blank'
-                        className='underline underline-offset-2 decoration-1 hover:text-blue-300'
-                      >
-                        <h3 className='text-xl tracking-tight'>My-GPT</h3>
-                      </a>
-                      <span className='text-green-500 text-xl ml-2 select-none'>
-                        •
-                      </span>
-                    </div>
-                    <a href='https://github.com/jongreen96/my-gpt-cf' target='_blank'>
-                      <img
-                        src={githubicon}
-                        alt='My-GPT source on GitHub'
-                        className='size-4'
-                      />
-                    </a>
-                  </div>
-                  <ul className='list-disc text-muted-foreground text-sm text-pretty'>
-                  <li>
-                    Built a multi-model AI chat app with streaming replies, file
-                    attachments and editable conversations.
-                  </li>
-                  <li>
-                    Used a Durable Object per conversation to coordinate generation,
-                    stream over WebSockets and persist messages.
-                  </li>
-                  <li>
-                    Added guest access with usage limits and account linking that
-                    preserves conversation history.
-                  </li>
-                  </ul>
-                </div>
-                <div className='flex flex-wrap gap-1'>
-                  <Badge variant='secondary'>React</Badge>
-                  <Badge variant='secondary'>TypeScript</Badge>
-                  <Badge variant='secondary'>Hono</Badge>
-                  <Badge variant='secondary'>Tailwind CSS</Badge>
-                  <Badge variant='outline'>Workers AI</Badge>
-                  <Badge variant='outline'>Durable Objects</Badge>
-                  <Badge variant='outline'>D1</Badge>
-                  <Badge variant='outline'>R2</Badge>
-                  <Badge variant='outline'>Better Auth</Badge>
-                  <Badge variant='outline'>Drizzle</Badge>
-                </div>
-              </div>
+        <section className="samples-section" id="samples" aria-labelledby="samples-title">
+          <div className="shell">
+            <header className="section-heading">
+              <h2 id="samples-title">See what your business website could look like</h2>
+              <p>Pick a sample to see one way I could design a website for that kind of business.</p>
+            </header>
+            <SampleGallery />
+          </div>
+        </section>
+
+        <section className="services-section" id="services" aria-labelledby="services-title">
+          <div className="shell">
+            <header className="section-heading">
+              <h2 id="services-title">Services and prices</h2>
+              <p>After a chat about what you need, I’ll give you a fixed quote before any work starts.</p>
+            </header>
+            <div className="services-grid">
+              {services.map(({ title, price, description, includes }) => (
+                <article className="service-card" key={title}>
+                  <h3>{title}</h3>
+                  <p className="service-price"><strong>{price}</strong></p>
+                  <p>{description}</p>
+                  <p className="service-includes">{includes}</p>
+                </article>
+              ))}
+            </div>
+            <p className="service-hosting"><strong>Hosting from £10/month.</strong> I can include hosting in your quote if you need it.</p>
+          </div>
+        </section>
+
+        <section className="about-section" id="about" aria-labelledby="about-title">
+          <div className="shell about-inner">
+            <h2 id="about-title">A bit about me</h2>
+            <div className="about-copy">
+              <p>I’m a web developer based in Sheffield. I like getting to know how a business works and building a site that makes sense for the people who’ll use it.</p>
+              <p>You’ll work directly with me from the first chat through to launch. We’ll talk about what you need, what you already have, and what will make it easier for your customers to find you and get in touch.</p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section>
-        <h2 className='text-2xl font-semibold tracking-tight pb-4'>About Me</h2>
+        <section className="shell contact-section" aria-labelledby="contact-title">
+          <div className="contact-callout">
+            <div>
+              <h2 id="contact-title">Let’s talk about your website</h2>
+              <p>Tell me what you’ve got in mind, even if it’s still a rough idea.</p>
+            </div>
+            <div className="contact-actions">
+              <Button type="button" className="site-button" onClick={openContact}>Get in touch</Button>
+              <a className="inline-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            </div>
+          </div>
+        </section>
+      </main>
 
-        <p className='text-muted-foreground text-sm text-pretty'>
-          My background combines software development with running a small
-          digital design business. Building and operating that store shaped how I approach
-          software: understand the customer, make the core task straightforward and
-          take responsibility for what happens after launch. Today I build
-          applications across the frontend and backend, with a growing focus on
-          Cloudflare and real-time systems. I also run Linux servers and a home lab,
-          keeping hands-on with deployment, monitoring and backups. I enjoy turning a
-          practical problem into a product I can build, maintain and improve.
-        </p>
-      </section>
-
-      <footer className='pt-4'>
-        <p className='text-muted-foreground text-center text-sm text-pretty'>
-          Jon Green - {new Date().getFullYear()}
-        </p>
+      <footer className="shell site-footer">
+        <a className="wordmark" href="#">Jon Green</a>
+        <span>© {new Date().getFullYear()} Jon Green</span>
       </footer>
-    </main>
+
+      <ContactDialog
+        open={contactOpen}
+        onOpenChange={setContactOpen}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          contactTrigger.current?.focus();
+        }}
+      />
+    </>
   );
 }
-
-export default App;
